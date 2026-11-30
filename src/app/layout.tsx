@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from 'next';
-import Script from 'next/script';
+import { Suspense } from 'react';
 import '@mantine/core/styles.css';
 import './globals.css';
 import '@mantine/carousel/styles.css';
 import './products/emr/landing.css';
 import { ColorSchemeScript, MantineProvider, createTheme } from '@mantine/core';
 import { AppShell } from '@/components/layout/AppShell';
+import { AnalyticsProvider } from '@/components/analytics/AnalyticsProvider';
+import { CookieBanner } from '@/components/analytics/CookieBanner';
+import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics';
 
 const theme = createTheme({
   fontFamily: 'Inter, system-ui, sans-serif',
@@ -30,6 +33,7 @@ const theme = createTheme({
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://ehealthwares.com';
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-XELJ15SLQL';
 const CONTACT_EMAIL = 'info@ehealthwares.com';
 const CONTACT_PHONE = '+234-80-2222-4166';
 
@@ -136,24 +140,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
         />
-        <Script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-XELJ15SLQL"
-          strategy="afterInteractive"
-        />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-XELJ15SLQL');
-          `}
-        </Script>
       </head>
       <body>
         <MantineProvider theme={theme}>
           <AppShell>{children}</AppShell>
         </MantineProvider>
+        <Suspense fallback={null}>
+          <AnalyticsProvider />
+        </Suspense>
+        {/* Google Analytics only loads after the visitor accepts the banner. */}
+        <GoogleAnalytics gaId={GA_ID} />
+        <CookieBanner />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
