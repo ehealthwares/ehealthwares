@@ -42,6 +42,14 @@ const PRIVACY_SECTIONS = [
       'Where required, information about your medical problems and/or diagnostic results may be shared with individuals you have specified or with authorised persons involved in your care. We will not discuss your medical case or leave messages on your personal voicemail without your permission.',
     ],
   },
+  {
+    title: 'Cookies & Visit Analytics',
+    paragraphs: [
+      'We measure visits to this website with a privacy-friendly, first-party analytics system. It does not set advertising cookies: a session identifier is kept in your browser session storage and a salted, daily-rotating hash is used to count unique visitors. We retain the visitor IP address and user agent for security, abuse prevention and aggregate reporting, and delete visit records in line with our retention schedule.',
+      'Google Analytics is loaded only after you accept the consent banner. If you decline, the site continues to work normally and Google Analytics is not loaded. You can revisit this policy at any time; your consent choice is stored in your browser.',
+      'Our analytics are used only to understand which pages are useful and to improve the site. They are not used for advertising profiles. For questions or to exercise your data protection rights, contact privacy@ehealthwares.com.',
+    ],
+  },
 ];
 
 export default function PrivacyPolicyPage() {
